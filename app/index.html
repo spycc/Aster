@@ -1602,9 +1602,9 @@
     input.addEventListener("change", syncDeadline);
   });
 
-  function line(label, value) {
-    if (!value || !String(value).trim()) return "";
-    return label + ": " + String(value).trim() + "\n";
+  function shown(value, fallback) {
+    var text = value == null ? "" : String(value).trim();
+    return text || fallback;
   }
 
   document.getElementById("enquiry-form").addEventListener("submit", function (event) {
@@ -1621,30 +1621,43 @@
       return (v || "").trim();
     });
     var dimText = dims.some(Boolean) ? dims.map(function (v) { return v || "—"; }).join(" × ") + " cm" : "";
-    var body = "LOGISTICS SERVICE ENQUIRY\n\n";
-    body += "01 CONTACT DETAILS\n";
-    body += line("Company name", data.get("company"));
-    body += line("Contact person", data.get("person"));
-    body += line("Email address", data.get("email"));
-    body += line("Telephone", data.get("phone"));
-    body += "\n02 SERVICE REQUIRED\n";
-    body += services.length ? services.join(", ") + "\n" : "Not specified\n";
-    body += "\n03 CARGO INFORMATION\n";
-    body += line("Commodity / Description", data.get("commodity"));
-    body += line("Number of packages", data.get("packages"));
-    body += line("Weight per package (kg)", data.get("weight"));
-    body += line("Dimensions per package", dimText);
-    body += line("Estimated shipping date", data.get("ship-date"));
-    body += line("Origin / Port of loading", data.get("origin"));
-    body += line("Destination / Port of discharge", data.get("destination"));
-    body += "\n04 TRANSPORT REQUIREMENTS\n";
-    body += line("Temperature-controlled transport", data.get("temperature"));
-    body += line("Dangerous goods", data.get("dangerous"));
-    body += line("Strict delivery deadline", data.get("deadline"));
-    if (data.get("deadline") === "Yes") body += line("Required delivery date", data.get("delivery"));
-    body += "\n05 ADDITIONAL INFORMATION\n";
-    body += (data.get("notes") || "").trim() || "—";
-    body += "\n";
+    var cargoFilled = [data.get("commodity"), data.get("packages"), data.get("weight"), dimText, data.get("ship-date"), data.get("origin"), data.get("destination")].some(function (v) {
+      return v && String(v).trim();
+    });
+    var transportFilled = [data.get("temperature"), data.get("dangerous"), data.get("deadline")].some(function (v) {
+      return v && String(v).trim();
+    });
+    var fields = {
+      _subject: "Logistics Service Enquiry — " + data.get("company"),
+      _template: "table",
+      _captcha: "false",
+      _replyto: data.get("email"),
+      "Company name": shown(data.get("company"), "Not provided"),
+      "Contact person": shown(data.get("person"), "Not provided"),
+      "Email address": shown(data.get("email"), "Not provided"),
+      "Telephone": shown(data.get("phone"), "Not provided"),
+      "Services": services.length ? services.join(", ") : "Not specified"
+    };
+    if (cargoFilled) {
+      fields["Commodity / Description"] = shown(data.get("commodity"), "Not provided");
+      fields["Number of packages"] = shown(data.get("packages"), "Not provided");
+      fields["Weight per package (kg)"] = shown(data.get("weight"), "Not provided");
+      fields["Dimensions per package"] = shown(dimText, "Not provided");
+      fields["Estimated shipping date"] = shown(data.get("ship-date"), "Not provided");
+      fields["Origin / Port of loading"] = shown(data.get("origin"), "Not provided");
+      fields["Destination / Port of discharge"] = shown(data.get("destination"), "Not provided");
+    } else {
+      fields["Cargo information"] = "Not provided";
+    }
+    if (transportFilled) {
+      fields["Temperature-controlled transport"] = shown(data.get("temperature"), "Not provided");
+      fields["Dangerous goods"] = shown(data.get("dangerous"), "Not provided");
+      fields["Strict delivery deadline"] = shown(data.get("deadline"), "Not provided");
+      if (data.get("deadline") === "Yes") fields["Required delivery date"] = shown(data.get("delivery"), "Not provided");
+    } else {
+      fields["Transport requirements"] = "Not provided";
+    }
+    fields["Additional information"] = shown(data.get("notes"), "—");
     var note = document.getElementById("send-note");
     var button = form.querySelector('[type="submit"]');
     button.disabled = true;
@@ -1656,13 +1669,7 @@
         "Content-Type": "application/json",
         "Accept": "application/json"
       },
-      body: JSON.stringify({
-        _subject: "Logistics Service Enquiry — " + data.get("company"),
-        _template: "box",
-        _captcha: "false",
-        _replyto: data.get("email"),
-        message: body
-      })
+      body: JSON.stringify(fields)
     }).then(function (response) {
       return response.json().then(function (payload) {
         return { ok: response.ok, payload: payload };

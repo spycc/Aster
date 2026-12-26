@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aster Cargo — Your Trusted Waypoint. Independent international logistics from the Netherlands.">
+<title>Aster Cargo — Your Trusted Waypoint</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---------- tokens ---------- */
+  :root {
+    --ink: #0d1723;
+    --navy: #162638;
+    --navy-2: #1d3145;
+    --navy-3: #24405a;
+    --gold: #af915f;
+    --gold-2: #c9ac74;
+    --cream: #fce1b6;
+    --paper: #f8f5ee;
+    --paper-2: #efe8d9;
+    --text: #1d2733;
+    --muted: #5c6672;
+    --line-gold: rgba(175, 145, 95, .38);
+    --line-soft: rgba(29, 39, 51, .14);
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--gold); color: var(--ink); }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--paper-2); }
+  ::-webkit-scrollbar-thumb { background: var(--navy); border: 2px solid var(--paper-2); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  main { flex: 1 0 auto; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px dashed var(--gold);
+    outline-offset: 4px;
+  }
+
+  button, input, textarea { font: inherit; }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 1.12;
+    color: var(--navy);
+  }
+  h1 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); margin: 0 0 18px; letter-spacing: .01em; }
+  h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); margin: 0 0 14px; }
+  h3 { font-size: 1.35rem; margin: 0 0 6px; font-weight: 400; }
+  p { margin: 0 0 12px; }
+
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    transform: translateY(-240%);
+    background: var(--navy);
+    color: var(--cream);
+    padding: 8px 14px;
+    z-index: 60;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .skip:focus { transform: none; }
+
+  /* ---------- header ---------- */
+  .mast {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(248, 245, 238, .88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: box-shadow .3s ease, background-color .3s ease;
+  }
+  .mast::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-gold) 18%, var(--line-gold) 82%, transparent);
+  }
+  .mast.scrolled {
+    background: rgba(248, 245, 238, .96);
+    box-shadow: 0 12px 40px -18px rgba(13, 23, 35, .28);
+  }
+  .mast-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 32px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; }
+  .logo img { height: 74px; width: auto; transition: transform .3s ease; }
+  .logo:hover img { transform: scale(1.03); }
+
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav a {
+    position: relative;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--text);
+    padding: 12px 14px;
+    transition: color .25s ease;
+  }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px; bottom: 6px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .nav a:hover { color: var(--gold); }
+  .nav a:hover::after { transform: scaleX(1); }
+  .nav a.is-current { color: var(--navy); }
+  .nav a.is-current::after { transform: scaleX(1); background: var(--gold); height: 2px; }
+
+  .nav-toggle {
+    display: none;
+    border: 1px solid var(--line-gold);
+    background: transparent;
+    color: var(--navy);
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    transition: background .25s ease, color .25s ease;
+  }
+  .nav-toggle:hover { background: var(--navy); color: var(--cream); }
+
+  .js [data-page] { display: none; }
+  .js [data-page].is-active { display: block; animation: pageIn .5s ease both; }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .wrap, .wrap-narrow { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .wrap-narrow { max-width: 840px; }
+
+  /* ---------- reveal ---------- */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s cubic-bezier(.22, .61, .36, 1), transform .7s cubic-bezier(.22, .61, .36, 1);
+  }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: #101d2c;
+    color: #f4efe4;
+    text-align: center;
+    padding: 120px 0 190px;
+  }
+  .hero-media {
+    position: absolute;
+    inset: -12% 0;
+    z-index: 0;
+    will-change: transform;
+  }
+  .hero-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 520px at 50% -12%, rgba(175, 145, 95, .18), transparent 62%),
+      radial-gradient(900px 700px at 88% 110%, rgba(36, 64, 90, .55), transparent 60%),
+      linear-gradient(178deg, rgba(13, 23, 35, .86) 0%, rgba(22, 38, 56, .68) 46%, rgba(13, 23, 35, .92) 100%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(252, 225, 182, .5) 1px, transparent 1.4px);
+    background-size: 120px 120px;
+    opacity: .14;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hero-star {
+    position: absolute;
+    z-index: 2;
+    right: -6vw;
+    top: 50%;
+    width: 46vw;
+    max-width: 660px;
+    transform: translateY(-50%);
+    opacity: .13;
+    pointer-events: none;
+  }
+  .hero-grid { position: relative; z-index: 3; max-width: 980px; margin: 0 auto; padding: 0 32px; }
+
+  .kicker, .eyebrow {
+    margin: 0 0 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+  .kicker::before, .kicker::after {
+    content: "";
+    display: inline-block;
+    width: 46px;
+    height: 1px;
+    background: var(--line-gold);
+    vertical-align: middle;
+    margin: 0 16px 3px;
+  }
+  .waypoint {
+    margin: 0 0 26px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    color: var(--cream);
+    letter-spacing: .06em;
+  }
+  .hero h1 { color: #f8f3e8; margin-bottom: 30px; }
+  .lede {
+    max-width: 620px;
+    margin: 0 auto;
+    color: rgba(252, 225, 182, .82);
+    font-size: 1.05rem;
+  }
+  .lede p { margin-bottom: 6px; }
+
+  .hero-badge {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    width: 128px;
+    height: 128px;
+    transform: translateX(-50%);
+    z-index: 4;
+  }
+  .hero-badge .badge-ring { animation: spin 26s linear infinite; transform-origin: 50% 50%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- bands ---------- */
+  .band { padding: 110px 0; position: relative; }
+  .band > .wrap > h2, .band > .wrap-narrow > h2 { position: relative; }
+  .section-label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* what we do */
+  .lanes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 44px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .lane {
+    position: relative;
+    padding: 40px 34px 44px;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background .35s ease;
+  }
+  .lane + .lane { border-left: 1px solid var(--line-soft); }
+  .lane::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .lane:hover { background: rgba(175, 145, 95, .07); }
+  .lane:hover::before { transform: scaleX(1); }
+  .lane .num {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 18px;
+    line-height: 1;
+    transition: transform .35s ease;
+  }
+  .lane-media {
+    position: relative;
+    margin: -41px -35px 26px;
+    height: 210px;
+    overflow: hidden;
+    background: var(--navy);
+  }
+  .lane-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.01);
+    transition: transform .8s cubic-bezier(.22, .61, .36, 1), filter .5s ease;
+    filter: saturate(.96) brightness(1);
+  }
+  .lane-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(22, 38, 56, 0) 55%, rgba(22, 38, 56, .18) 100%);
+    pointer-events: none;
+  }
+  .lane:hover .lane-media img { transform: scale(1.06); filter: saturate(1.02) brightness(1.05); }
+  .lane:hover .num { transform: translateX(6px); }
+  .lane p { color: var(--muted); font-size: .95rem; margin: 0; }
+  .lane .sub {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* why aster — dark band */
+  .why {
+    background: var(--navy);
+    color: #eee7d8;
+    text-align: left;
+    overflow: hidden;
+  }
+  .why::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(800px 400px at 12% 0%, rgba(175, 145, 95, .14), transparent 60%),
+      linear-gradient(180deg, rgba(22, 38, 56, .88) 0%, rgba(16, 29, 44, .94) 100%);
+  }
+  .why .wrap { position: relative; z-index: 2; }
+  .bg-band-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .why h2 { color: #f8f3e8; }
+  .why .section-label { color: var(--gold-2); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 52px;
+  }
+  .why-grid article {
+    padding-top: 26px;
+    border-top: 1px solid var(--line-gold);
+  }
+  .why-grid h3 {
+    color: var(--cream);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .why-grid h3::before {
+    content: "✦";
+    color: var(--gold);
+    font-size: .8em;
+    margin-right: 10px;
+  }
+  .why-grid p { color: rgba(238, 231, 216, .72); font-size: .95rem; margin: 0; }
+
+  /* invite */
+  .invite {
+    text-align: center;
+    background:
+      radial-gradient(700px 320px at 50% 120%, rgba(175, 145, 95, .14), transparent 65%),
+      var(--paper);
+  }
+  .invite h2 { font-size: clamp(2.1rem, 3.6vw, 3.2rem); }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: var(--cream);
+    padding: 16px 42px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color .3s ease, border-color .3s ease;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .32s cubic-bezier(.22, .61, .36, 1);
+    z-index: 0;
+  }
+  .btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+  .btn:hover, .btn:focus-visible { color: var(--ink); border-color: var(--gold); }
+  .btn > *, .btn { z-index: 1; }
+  .btn span { position: relative; }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn:disabled::before { transform: scaleX(0); }
+
+  /* ---------- page heads (sub pages) ---------- */
+  .page-head {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    color: #f4efe4;
+    padding: 86px 0 74px;
+  }
+  .page-head::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(700px 300px at 85% -20%, rgba(175, 145, 95, .16), transparent 60%),
+      linear-gradient(90deg, rgba(16, 29, 44, .94) 0%, rgba(22, 38, 56, .8) 55%, rgba(16, 29, 44, .55) 100%);
+  }
+  .page-head::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(252, 225, 182, .4) 1px, transparent 1.3px);
+    background-size: 110px 110px;
+    opacity: .1;
+    pointer-events: none;
+  }
+  .page-head h1 { color: #f8f3e8; margin: 0; }
+  .page-head p {
+    margin: 10px 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cream);
+  }
+  .page-head .wrap { position: relative; z-index: 2; }
+  .page-head::before { z-index: 2; }
+
+  /* ---------- prose pages ---------- */
+  .prose { max-width: 72ch; }
+  .prose h2 { margin-top: 52px; }
+  .prose h2:first-child { margin-top: 0; }
+  .prose p { color: #3d4650; }
+  .prose a { color: var(--gold); text-underline-offset: 3px; }
+  .prose a:hover { color: var(--navy); }
+
+  .philosophy {
+    margin: 40px 0;
+    padding: 36px 40px;
+    border-left: 2px solid var(--gold);
+    background: rgba(175, 145, 95, .08);
+  }
+  .philosophy blockquote { margin: 0; }
+  .philosophy blockquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    color: var(--navy);
+    margin: 0;
+  }
+  .eyebrow { color: var(--gold); margin-bottom: 10px; }
+
+  .values {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 0;
+  }
+  .values li {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+  }
+  .values li + li::before {
+    content: "✦";
+    color: var(--gold);
+    font-size: .7rem;
+    margin: 0 22px;
+  }
+
+  /* ---------- services manifest ---------- */
+  .manifest { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .manifest th, .manifest td {
+    text-align: left;
+    vertical-align: middle;
+    padding: 30px 24px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .manifest tr { transition: background .3s ease; }
+  .manifest tbody tr:hover { background: rgba(175, 145, 95, .08); }
+  .manifest tbody tr:hover th { color: var(--gold); }
+  .manifest th {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.55rem;
+    color: var(--navy);
+    width: 42%;
+    transition: color .3s ease;
+  }
+  .manifest th::before {
+    content: "—";
+    color: var(--gold);
+    margin-right: 14px;
+    font-weight: 300;
+  }
+  .manifest td { color: var(--muted); font-size: .98rem; }
+
+  /* ---------- approach steps ---------- */
+  .steps {
+    list-style: none;
+    margin: 56px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 64px;
+    counter-reset: step;
+  }
+  .steps li {
+    display: flex;
+    gap: 30px;
+    padding: 38px 0;
+    border-top: 1px solid var(--line-soft);
+    align-items: flex-start;
+  }
+  .steps .num {
+    flex: 0 0 auto;
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+  }
+  .steps h2 { font-size: 1.7rem; margin-bottom: 8px; }
+  .steps p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+  /* ---------- contact ---------- */
+  .contact-block { padding: 44px 0; border-bottom: 1px solid var(--line-soft); }
+  .contact-block:first-child { padding-top: 0; }
+  .contact-block:last-child { border-bottom: 0; padding-bottom: 0; }
+  .contact-block > p { color: #3d4650; max-width: 60ch; }
+  .company-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 26px;
+    border-left: 2px solid var(--gold);
+  }
+  .company-card strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: var(--navy);
+  }
+  .company-card span {
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .company-card a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 1.05rem;
+    margin-top: 6px;
+    border-bottom: 1px solid var(--line-gold);
+    align-self: flex-start;
+    padding-bottom: 2px;
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .company-card a:hover { color: var(--navy); border-color: var(--navy); }
+  .contact-block h2 { margin-bottom: 8px; }
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    background: linear-gradient(180deg, #101d2c, var(--ink));
+    color: rgba(238, 231, 216, .8);
+    position: relative;
+  }
+  .site-foot::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-gold) 25%, var(--line-gold) 75%, transparent);
+  }
+  .foot-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .foot-brand { display: flex; align-items: center; gap: 22px; }
+  .foot-brand img { height: 88px; width: auto; }
+  .foot-brand strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.3rem;
+    color: #f8f3e8;
+    letter-spacing: .04em;
+  }
+  .foot-brand span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin: 4px 0 8px;
+  }
+  .foot-brand a {
+    color: rgba(252, 225, 182, .85);
+    text-decoration: none;
+    font-size: .92rem;
+    border-bottom: 1px solid var(--line-gold);
+    padding-bottom: 1px;
+    transition: color .25s ease;
+  }
+  .foot-brand a:hover { color: var(--cream); }
+  .foot-links { display: flex; gap: 8px; }
+  .foot-links a {
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: rgba(238, 231, 216, .6);
+    padding: 10px 14px;
+    transition: color .25s ease;
+  }
+  .foot-links a:hover { color: var(--cream); }
+  .foot-links a.is-current { color: var(--gold-2); }
+</style>
+<style>
+  /* ---------- enquiry dialog ---------- */
+  dialog#enquiry {
+    border: 0;
+    padding: 0;
+    width: min(760px, calc(100vw - 48px));
+    max-height: calc(100vh - 64px);
+    background: var(--paper);
+    color: var(--text);
+    box-shadow: 0 40px 120px -30px rgba(13, 23, 35, .55);
+  }
+  dialog#enquiry::backdrop {
+    background: rgba(13, 23, 35, .62);
+    backdrop-filter: blur(6px);
+  }
+  dialog#enquiry[open] { animation: dialogIn .35s cubic-bezier(.22, .61, .36, 1) both; }
+  @keyframes dialogIn {
+    from { opacity: 0; transform: translateY(22px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .form-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    background: linear-gradient(160deg, var(--navy), #101d2c);
+    color: #f4efe4;
+    padding: 34px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .form-head::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent 70%);
+  }
+  .form-head h2 { color: #f8f3e8; font-size: 1.8rem; margin-bottom: 6px; }
+  .form-head p { color: rgba(252, 225, 182, .75); font-size: .88rem; margin: 0; }
+  .close-x {
+    flex: 0 0 auto;
+    width: 40px; height: 40px;
+    border: 1px solid var(--line-gold);
+    background: transparent;
+    color: var(--cream);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+  }
+  .close-x:hover { background: var(--gold); color: var(--ink); }
+
+  #enquiry-form { padding: 40px; }
+  #enquiry-form fieldset {
+    border: 0;
+    margin: 0 0 34px;
+    padding: 0 0 30px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  #enquiry-form fieldset:last-of-type { border-bottom: 0; margin-bottom: 8px; }
+  #enquiry-form legend {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0;
+    margin-bottom: 18px;
+  }
+  #enquiry-form label {
+    display: block;
+    font-size: .86rem;
+    font-weight: 500;
+    color: var(--text);
+    margin: 16px 0 6px;
+  }
+  #enquiry-form .req { color: var(--gold); }
+  #enquiry-form .hint { font-size: .85rem; color: var(--muted); margin: 0 0 8px; }
+  #enquiry-form input[type="text"],
+  #enquiry-form input[type="email"],
+  #enquiry-form input[type="tel"],
+  #enquiry-form input[type="date"],
+  #enquiry-form textarea {
+    width: 100%;
+    border: 1px solid rgba(29, 39, 51, .22);
+    background: #fdfcf8;
+    color: var(--text);
+    padding: 12px 14px;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  #enquiry-form input:focus, #enquiry-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(175, 145, 95, .18);
+  }
+  #enquiry-form textarea { min-height: 110px; resize: vertical; }
+
+  .checks, .radios { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 6px 0 4px; }
+  .checks label, .radios label {
+    display: flex !important;
+    gap: 8px;
+    align-items: center;
+    margin: 0 !important;
+    border: 1px solid rgba(29, 39, 51, .22);
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: .88rem;
+    font-weight: 400;
+    transition: border-color .25s ease, background .25s ease, color .25s ease;
+    user-select: none;
+  }
+  .checks label:hover, .radios label:hover { border-color: var(--gold); }
+  #enquiry-form .checks label:has(:checked), #enquiry-form .radios label:has(:checked) {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--cream);
+  }
+  .checks input, .radios input { accent-color: var(--gold); }
+
+  .dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+  #delivery-date {
+    margin-top: 18px;
+    padding: 18px;
+    background: rgba(175, 145, 95, .1);
+    border-left: 2px solid var(--gold);
+  }
+
+  .form-note { font-size: .85rem; color: var(--muted); }
+  .form-note a { color: var(--gold); }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .send-note { font-size: .85rem; color: var(--muted); margin: 0; }
+  .send-note.sent { color: #2e6b46; }
+  .send-note.failed { color: #a33b2e; }
+
+  /* ---------- motion & hover upgrades ---------- */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .hero-star { animation: starDrift 60s ease-in-out infinite alternate; }
+  @keyframes starDrift {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-52%) rotate(8deg); }
+  }
+  .hero-badge polygon { animation: starPulse 5s ease-in-out infinite; }
+  @keyframes starPulse {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+  }
+
+  /* lane cards */
+  .lane {
+    transition: background .35s ease, transform .35s ease, box-shadow .35s ease;
+  }
+  .lane:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 56px -28px rgba(13, 23, 35, .35);
+  }
+  .lane-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(105deg, transparent 42%, rgba(252, 225, 182, .22) 50%, transparent 58%);
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+  .lane:hover .lane-media::before {
+    transform: translateX(130%);
+    transition: transform .9s ease;
+  }
+  .js .lane[data-reveal] .lane-media { clip-path: inset(0 100% 0 0); }
+  .js .lane[data-reveal].in .lane-media {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.1s cubic-bezier(.22, .61, .36, 1) .15s;
+  }
+
+  /* why aster */
+  .why-grid article { transition: transform .35s ease, border-color .35s ease; }
+  .why-grid article:hover { transform: translateY(-6px); border-top-color: var(--gold-2); }
+  .why-grid h3::before { display: inline-block; transition: transform .6s ease; }
+  .why-grid article:hover h3::before { transform: rotate(180deg) scale(1.2); }
+
+  /* services manifest */
+  .manifest th { transition: color .3s ease, padding-left .35s ease; }
+  .manifest tbody tr:hover th { padding-left: 40px; }
+  .manifest td { position: relative; transition: color .3s ease; }
+  .manifest td::after {
+    content: "→";
+    position: absolute;
+    right: 26px;
+    top: 50%;
+    color: var(--gold);
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: translate(10px, -50%);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .manifest tbody tr:hover td::after { opacity: 1; transform: translate(0, -50%); }
+  .manifest tbody tr:hover td { color: var(--text); }
+
+  /* approach steps */
+  .steps li { transition: background .35s ease; }
+  .steps li:hover { background: rgba(175, 145, 95, .07); }
+  .steps .num { transition: color .45s ease, -webkit-text-stroke-color .45s ease; }
+  .steps li:hover .num { color: var(--gold); }
+
+  /* values & links */
+  .values li { transition: color .3s ease; }
+  .values li:hover { color: var(--gold); }
+  .company-card a {
+    background: linear-gradient(var(--gold), var(--gold)) left bottom / 0% 1px no-repeat;
+    transition: color .25s ease, background-size .35s ease, border-color .25s ease;
+  }
+  .company-card a:hover { color: var(--navy); border-color: transparent; background-size: 100% 1px; }
+
+  /* buttons arrow */
+  .btn span::after {
+    content: "→";
+    display: inline-block;
+    margin-left: 12px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .btn:hover span::after, .btn:focus-visible span::after { opacity: 1; transform: none; }
+
+  /* philosophy blockquote */
+  .philosophy { transition: background .4s ease; }
+  .philosophy:hover { background: rgba(175, 145, 95, .14); }
+
+  /* footer links */
+  .foot-brand img { transition: transform .5s ease; }
+  .foot-brand img:hover { transform: rotate(-6deg) scale(1.05); }
+
+  /* ---------- ambient background motion ---------- */
+  /* twinkling stars & shooting star (dark sections) */
+  .tw-stars { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+  .tw-star {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--cream);
+    box-shadow: 0 0 8px 1px rgba(252, 225, 182, .55);
+    opacity: .1;
+    animation: twinkle var(--tw-dur, 4s) ease-in-out var(--tw-delay, 0s) infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .08; transform: scale(.7); }
+    50% { opacity: .95; transform: scale(1.25); }
+  }
+  .shooting-star {
+    position: absolute;
+    top: 16%; left: 62%;
+    width: 150px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold-2), var(--cream));
+    border-radius: 2px;
+    transform: rotate(-24deg);
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(252, 225, 182, .6));
+    animation: shoot 13s ease-in 3s infinite;
+  }
+  .shooting-star::after {
+    content: "";
+    position: absolute;
+    right: -2px; top: -2px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--cream);
+    box-shadow: 0 0 10px 2px rgba(252, 225, 182, .8);
+  }
+  @keyframes shoot {
+    0% { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+    2% { opacity: .9; }
+    9% { opacity: 0; transform: translate(-46vw, 20vw) rotate(-24deg); }
+    100% { opacity: 0; transform: translate(-46vw, 20vw) rotate(-24deg); }
+  }
+
+  /* drifting ambient gold light (light sections & footer) */
+  .band:not(.why):not(.invite) {
+    background:
+      radial-gradient(1000px 480px at 15% 0%, rgba(175, 145, 95, .07), transparent 62%),
+      radial-gradient(900px 520px at 92% 100%, rgba(175, 145, 95, .05), transparent 60%);
+    animation: lightDrift 34s ease-in-out infinite alternate;
+  }
+  .invite {
+    animation: lightDrift 28s ease-in-out infinite alternate;
+  }
+  @keyframes lightDrift {
+    from { background-position: -6% -10%, 106% 110%; }
+    to { background-position: 12% 8%, 88% 92%; }
+  }
+  .site-foot {
+    background:
+      radial-gradient(900px 400px at 85% 120%, rgba(175, 145, 95, .12), transparent 65%),
+      linear-gradient(180deg, #101d2c, var(--ink));
+    animation: footGlow 24s ease-in-out infinite alternate;
+  }
+  @keyframes footGlow {
+    from { background-position: 70% 120%, 0 0; }
+    to { background-position: 100% 100%, 0 0; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1024px) {
+    .lanes, .why-grid { grid-template-columns: 1fr 1fr; }
+    .lane:nth-child(3) { border-left: 0; }
+    .why-grid { gap: 36px; }
+  }
+  @media (max-width: 800px) {
+    .mast-inner { padding: 8px 20px; }
+    .logo img { height: 58px; }
+    .nav-toggle { display: inline-block; }
+    .nav {
+      display: none;
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line-gold);
+      padding: 8px 0;
+      box-shadow: 0 24px 50px -20px rgba(13, 23, 35, .3);
+    }
+    .nav a { padding: 16px 24px; }
+    .nav a::after { left: 24px; right: 24px; bottom: 10px; }
+    body.nav-open .nav { display: flex; }
+    .wrap, .wrap-narrow { padding: 0 20px; }
+    .hero { padding: 84px 0 110px; }
+    .hero-badge { display: none; }
+    .hero-star { width: 90vw; right: -30vw; opacity: .1; }
+    .band { padding: 72px 0; }
+    .lanes, .why-grid, .steps { grid-template-columns: 1fr; }
+    .lane + .lane { border-left: 0; }
+    .lane { padding: 32px 4px; }
+    .lane-media { margin: -33px -5px 24px; height: 190px; }
+    .steps { gap: 0; }
+    .manifest, .manifest tbody, .manifest tr, .manifest th, .manifest td { display: block; width: auto; }
+    .manifest th { padding: 22px 4px 6px; border-bottom: 0; }
+    .manifest td { padding: 0 4px 22px; }
+    .foot-inner { flex-direction: column; text-align: center; }
+    .foot-brand { flex-direction: column; text-align: center; }
+    .company-card a { align-self: flex-start; }
+    dialog#enquiry { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; }
+    #enquiry-form { padding: 28px 20px; }
+    .form-head { padding: 24px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .js [data-reveal] { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="logo" href="#home" aria-label="Aster Cargo, home">
+      <img src="assets/logo.png" alt="Aster Cargo. Your Trusted Waypoint.">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About Us</a>
+      <a href="#services" data-nav="services">Our Services</a>
+      <a href="#approach" data-nav="approach">Our Approach</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <section data-page="home" class="is-active">
+    <div class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-port.jpg">
+          <source src="assets/hero-port.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <svg class="hero-star" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+        <polygon points="250.0,10.0 306.4,172.3 478.3,175.8 341.3,279.7 391.1,444.2 250.0,346.0 108.9,444.2 158.7,279.7 21.7,175.8 193.6,172.3"
+          fill="none" stroke="#af915f" stroke-width="1.2"/>
+        <polygon points="250.0,60.0 295.8,182.6 425.5,185.4 321.3,267.7 359.4,390.4 250.0,318.0 140.6,390.4 178.7,267.7 74.5,185.4 204.2,182.6"
+          fill="none" stroke="#af915f" stroke-width=".6" opacity=".6"/>
+      </svg>
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Aster Cargo</p>
+          <h1>Connecting Businesses.<br>Creating Possibilities.</h1>
+          <p class="waypoint">Your Trusted Waypoint</p>
+          <div class="lede">
+            <p>International logistics is more than moving cargo.</p>
+            <p>It is about understanding businesses, connecting markets, and building partnerships that last.</p>
+            <p>At Aster Cargo, we believe every successful journey begins with trust.</p>
+          </div>
+        </div>
+      </div>
+      <svg class="hero-badge" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="badge-circle" d="M 64,64 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/>
+        </defs>
+        <circle cx="64" cy="64" r="63" fill="rgba(22,38,56,.85)" stroke="#af915f" stroke-width=".8"/>
+        <g class="badge-ring">
+          <text font-size="10.5" letter-spacing="2.6" fill="#c9ac74" font-family="Archivo, sans-serif" font-weight="500">
+            <textPath href="#badge-circle">YOUR TRUSTED WAYPOINT ✦ ASTER CARGO ✦</textPath>
+          </text>
+        </g>
+        <polygon points="64.0,44.0 68.8,59.4 85.0,59.7 72.4,69.5 76.7,85.0 64.0,75.3 51.3,85.0 55.6,69.5 43.0,59.7 59.2,59.4"
+          fill="none" stroke="#af915f" stroke-width="1"/>
+        <circle cx="64" cy="64" r="2.2" fill="#c9ac74"/>
+      </svg>
+    </div>
+
+    <section class="band">
+      <div class="wrap">
+        <span class="section-label" data-reveal>What We Do</span>
+        <h2 data-reveal>Logistics, end to end.</h2>
+        <div class="lanes">
+          <article class="lane" data-reveal>
+            <div class="lane-media"><img src="assets/lane-air-bright.jpg" alt="" loading="lazy"></div>
+            <div class="num">01</div>
+            <div>
+              <h3>Global Freight</h3>
+              <p class="sub">International Air &amp; Ocean Freight</p>
+              <p>Connecting businesses to global markets through reliable international air and ocean freight solutions. We focus on efficiency, flexibility, and seamless coordination across borders.</p>
+            </div>
+          </article>
+          <article class="lane" data-reveal>
+            <div class="lane-media"><img src="assets/lane-road-bright.jpg" alt="" loading="lazy"></div>
+            <div class="num">02</div>
+            <div>
+              <h3>European Logistics</h3>
+              <p class="sub">Road Transport &amp; Contract Logistics</p>
+              <p>Providing integrated road transport, warehousing, and distribution solutions across Europe. We combine local expertise with a flexible network of logistics partners to meet diverse business needs.</p>
+            </div>
+          </article>
+          <article class="lane" data-reveal>
+            <div class="lane-media"><img src="assets/lane-warehouse-bright.jpg" alt="" loading="lazy"></div>
+            <div class="num">03</div>
+            <div>
+              <h3>Supply Chain Solutions</h3>
+              <p class="sub">Tailored Logistics Solutions</p>
+              <p>Every business has unique logistics challenges. We take the time to understand your needs and develop practical, cost-effective solutions that support your business goals.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band why">
+      <div class="wrap">
+        <span class="section-label" data-reveal>Why Aster</span>
+        <h2 data-reveal>Every journey begins with trust.</h2>
+        <div class="why-grid">
+          <article data-reveal>
+            <h3>Experience</h3>
+            <p>Experienced leadership with extensive knowledge of international logistics and European markets.</p>
+          </article>
+          <article data-reveal>
+            <h3>Independence</h3>
+            <p>Independent thinking and flexible solutions tailored to individual business needs.</p>
+          </article>
+          <article data-reveal>
+            <h3>Commitment</h3>
+            <p>Personal attention, clear communication, and long-term relationships built on trust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band invite">
+      <div class="wrap">
+        <h2 data-reveal>Let’s Find Your Way Forward.</h2>
+        <button class="btn" type="button" data-open-form data-reveal><span>Contact Us</span></button>
+      </div>
+    </section>
+  </section>
+
+  <section data-page="about">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Aster Cargo</p>
+        <h1>About Us</h1>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap-narrow prose">
+        <h2 data-reveal>Who We Are</h2>
+        <p data-reveal>Aster Cargo is an independent international logistics company based in the Netherlands.</p>
+        <p data-reveal>We provide freight forwarding and logistics solutions to businesses operating across international markets.</p>
+        <p data-reveal>Our approach combines industry experience, practical knowledge, and a commitment to building lasting business relationships.</p>
+        <div class="philosophy" data-reveal>
+          <p class="eyebrow">Our Philosophy</p>
+          <blockquote><p>Logistics Begins with Understanding.</p></blockquote>
+        </div>
+        <p class="eyebrow" data-reveal>Our Values</p>
+        <ul class="values" data-reveal>
+          <li>Integrity</li>
+          <li>Expertise</li>
+          <li>Partnership</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="services">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Aster Cargo</p>
+        <h1>Our Services</h1>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap">
+        <table class="manifest" data-reveal>
+          <tbody>
+            <tr>
+              <th>Air Freight</th>
+              <td>International air freight forwarding, consolidation, charter solutions</td>
+            </tr>
+            <tr>
+              <th>Ocean Freight</th>
+              <td>FCL, LCL, international ocean freight solutions</td>
+            </tr>
+            <tr>
+              <th>European Road Transport</th>
+              <td>FTL, LTL, cross-border European transportation</td>
+            </tr>
+            <tr>
+              <th>Warehousing &amp; Distribution</th>
+              <td>Warehousing coordination, inventory management, European distribution</td>
+            </tr>
+            <tr>
+              <th>Customs &amp; Supply Chain Solutions</th>
+              <td>Customs coordination, supply chain planning, tailored logistics solutions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="approach">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Aster Cargo</p>
+        <h1>Our Approach</h1>
+        <p>From understanding to lasting value.</p>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap-narrow">
+        <ol class="steps">
+          <li data-reveal>
+            <div class="num">01</div>
+            <div>
+              <h2>Understand</h2>
+              <p>We begin by understanding your business, your priorities, and your logistics challenges.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <div class="num">02</div>
+            <div>
+              <h2>Design</h2>
+              <p>We develop practical solutions that balance cost, efficiency, reliability, and operational requirements.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <div class="num">03</div>
+            <div>
+              <h2>Execute</h2>
+              <p>We coordinate logistics operations with attention to detail and clear communication.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <div class="num">04</div>
+            <div>
+              <h2>Improve</h2>
+              <p>We continuously look for opportunities to improve performance and create long-term value.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="contact">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Aster Cargo</p>
+        <h1>Contact</h1>
+        <p>Let’s Connect.</p>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap-narrow">
+        <div class="contact-block" data-reveal>
+          <p>Whether you are looking for a reliable freight forwarding partner or exploring new logistics opportunities, we would be pleased to hear from you.</p>
+        </div>
+        <div class="contact-block" data-reveal>
+          <p class="eyebrow">Company</p>
+          <div class="company-card">
+            <strong>Aster Cargo B.V.</strong>
+            <span>The Netherlands</span>
+            <a href="mailto:sales.eu@aster-cargo.com">sales.eu@aster-cargo.com</a>
+          </div>
+        </div>
+        <div class="contact-block" data-reveal>
+          <p class="eyebrow">Message</p>
+          <h2>Contact Form</h2>
+          <p>Only the company name, contact person, and email are required. After you submit, the enquiry is sent to sales.eu@aster-cargo.com.</p>
+          <p><button class="btn" type="button" data-open-form><span>Open enquiry form</span></button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="privacy">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Aster Cargo</p>
+        <h1>Privacy</h1>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap-narrow prose">
+        <h2>Who we are</h2>
+        <p>Aster Cargo B.V. is an independent international logistics company based in the Netherlands.</p>
+        <p>This Privacy Policy explains how we collect, use and protect personal data submitted through our website, in accordance with the General Data Protection Regulation (GDPR).</p>
+        <p>Aster Cargo B.V. is the data controller responsible for the processing of your personal data. For any privacy-related questions, please contact <a href="mailto:sales.eu@aster-cargo.com">sales.eu@aster-cargo.com</a>.</p>
+        <h2>What we collect</h2>
+        <p>When you submit an enquiry or request a quotation through our website, we may collect the following information:</p>
+        <p>• Company name</p>
+        <p>• Contact person's name</p>
+        <p>• Email address</p>
+        <p>• Telephone number</p>
+        <p>• Required logistics services</p>
+        <p>• Cargo details and transport requirements</p>
+        <p>• Additional information voluntarily provided by you</p>
+        <p>We only collect information necessary to respond to your enquiry and provide the requested services.</p>
+        <h2>Why we use it</h2>
+        <p>We use the information you provide to:</p>
+        <p>• Respond to enquiries and prepare quotations.</p>
+        <p>• Communicate with you regarding your logistics requirements.</p>
+        <p>• Arrange and coordinate logistics services.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="cookie">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Aster Cargo</p>
+        <h1>Cookie Policy</h1>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap-narrow prose">
+        <p>This website does not use cookies, analytics tools, advertising technologies or visitor tracking mechanisms.</p>
+        <p>Visitors can browse our website and submit enquiries without cookies being placed on their devices by Aster Cargo.</p>
+        <p>Should we introduce cookies or similar technologies in the future, this policy will be updated accordingly, and consent will be obtained where required by applicable legislation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="company">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="kicker">Aster Cargo</p>
+        <h1>Company</h1>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap-narrow">
+        <div class="company-card" data-reveal>
+          <strong>Aster Cargo B.V.</strong>
+          <span>The Netherlands</span>
+          <a href="mailto:sales.eu@aster-cargo.com">sales.eu@aster-cargo.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.png" alt="" aria-hidden="true">
+      <div>
+        <strong>Aster Cargo B.V.</strong>
+        <span>The Netherlands</span>
+        <a href="mailto:sales.eu@aster-cargo.com">sales.eu@aster-cargo.com</a>
+      </div>
+    </div>
+    <nav class="foot-links" aria-label="Company notes">
+      <a href="#privacy" data-nav="privacy">Privacy</a>
+      <a href="#cookie" data-nav="cookie">Cookie Policy</a>
+      <a href="#company" data-nav="company">Company</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="enquiry" aria-labelledby="enquiry-title">
+  <div class="form-head">
+    <div>
+      <h2 id="enquiry-title">Logistics Service Enquiry</h2>
+      <p>Please complete the relevant fields below. Fields marked * are required.</p>
+    </div>
+    <button class="close-x" type="button" data-close-form aria-label="Close">×</button>
+  </div>
+  <form id="enquiry-form">
+    <fieldset>
+      <legend>01 Contact details</legend>
+      <label for="company">Company name <span class="req">*</span></label>
+      <input id="company" name="company" type="text" autocomplete="organization" required>
+      <label for="person">Contact person <span class="req">*</span></label>
+      <input id="person" name="person" type="text" autocomplete="name" required>
+      <label for="email">Email address <span class="req">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="phone">Telephone (optional)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel">
+    </fieldset>
+
+    <fieldset>
+      <legend>02 Service required</legend>
+      <p class="hint">Select all that apply.</p>
+      <div class="checks">
+        <label><input type="checkbox" name="service" value="Air Freight"> Air Freight</label>
+        <label><input type="checkbox" name="service" value="Ocean Freight"> Ocean Freight</label>
+        <label><input type="checkbox" name="service" value="Warehousing"> Warehousing</label>
+        <label><input type="checkbox" name="service" value="Road Transport"> Road Transport</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>03 Cargo information</legend>
+      <p class="hint">If available.</p>
+      <label for="commodity">Commodity / Description</label>
+      <input id="commodity" name="commodity" type="text">
+      <label for="packages">Number of packages</label>
+      <input id="packages" name="packages" type="text" inputmode="numeric">
+      <label for="weight">Weight per package (kg)</label>
+      <input id="weight" name="weight" type="text" inputmode="decimal">
+      <label>Dimensions per package (cm)</label>
+      <div class="dims">
+        <input name="length" type="text" inputmode="decimal" aria-label="Length in centimetres" placeholder="L">
+        <input name="width" type="text" inputmode="decimal" aria-label="Width in centimetres" placeholder="W">
+        <input name="height" type="text" inputmode="decimal" aria-label="Height in centimetres" placeholder="H">
+      </div>
+      <label for="ship-date">Estimated shipping date</label>
+      <input id="ship-date" name="ship-date" type="date">
+      <label for="origin">Origin / Port of loading</label>
+      <input id="origin" name="origin" type="text">
+      <label for="destination">Destination / Port of discharge</label>
+      <input id="destination" name="destination" type="text">
+    </fieldset>
+
+    <fieldset>
+      <legend>04 Transport requirements</legend>
+      <p class="hint" id="temp-label">Temperature-controlled transport?</p>
+      <div class="radios" role="radiogroup" aria-labelledby="temp-label">
+        <label><input type="radio" name="temperature" value="Yes"> Yes</label>
+        <label><input type="radio" name="temperature" value="No"> No</label>
+        <label><input type="radio" name="temperature" value="Not sure"> Not sure</label>
+      </div>
+      <p class="hint" id="dg-label">Dangerous goods?</p>
+      <div class="radios" role="radiogroup" aria-labelledby="dg-label">
+        <label><input type="radio" name="dangerous" value="Yes"> Yes</label>
+        <label><input type="radio" name="dangerous" value="No"> No</label>
+        <label><input type="radio" name="dangerous" value="Not sure"> Not sure</label>
+      </div>
+      <p class="hint" id="deadline-label">Strict delivery deadline?</p>
+      <div class="radios" role="radiogroup" aria-labelledby="deadline-label">
+        <label><input type="radio" name="deadline" value="Yes"> Yes</label>
+        <label><input type="radio" name="deadline" value="No"> No</label>
+      </div>
+      <div id="delivery-date" hidden>
+        <label for="delivery">If yes, required delivery date <span class="req">*</span></label>
+        <input id="delivery" name="delivery" type="date">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>05 Additional information</legend>
+      <label for="notes">Special handling requirements or other details</label>
+      <textarea id="notes" name="notes"></textarea>
+    </fieldset>
+
+    <p class="form-note">For local warehousing, or import and export customs enquiries, please email <a href="mailto:sales.eu@aster-cargo.com">sales.eu@aster-cargo.com</a> directly.</p>
+    <div class="form-actions">
+      <button class="btn" type="submit"><span>Submit enquiry</span></button>
+      <p class="send-note" id="send-note" role="status">After you submit, the enquiry is sent to sales.eu@aster-cargo.com.</p>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var pages = ["home", "about", "services", "approach", "contact", "privacy", "cookie", "company"];
+  var titles = {
+    home: "Aster Cargo — Your Trusted Waypoint",
+    about: "About Us — Aster Cargo",
+    services: "Our Services — Aster Cargo",
+    approach: "Our Approach — Aster Cargo",
+    contact: "Contact — Aster Cargo",
+    privacy: "Privacy — Aster Cargo",
+    cookie: "Cookie Policy — Aster Cargo",
+    company: "Company — Aster Cargo"
+  };
+
+  function pageId() {
+    var id = (location.hash || "#home").replace("#", "");
+    return pages.indexOf(id) === -1 ? "home" : id;
+  }
+
+  function render() {
+    var id = pageId();
+    if ((location.hash || "#home").replace("#", "") !== id && location.hash) {
+      history.replaceState(null, "", "#home");
+    }
+    document.querySelectorAll("[data-page]").forEach(function (el) {
+      el.classList.toggle("is-active", el.getAttribute("data-page") === id);
+    });
+    document.querySelectorAll("[data-nav]").forEach(function (el) {
+      var on = el.getAttribute("data-nav") === id;
+      el.classList.toggle("is-current", on);
+      if (on) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+    });
+    document.title = titles[id];
+    document.body.classList.remove("nav-open");
+    var toggle = document.querySelector(".nav-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  }
+
+  window.addEventListener("hashchange", function () {
+    render();
+    window.scrollTo(0, 0);
+    requestAnimationFrame(observeReveals);
+  });
+  render();
+
+  var toggle = document.querySelector(".nav-toggle");
+  toggle.addEventListener("click", function () {
+    var open = !document.body.classList.contains("nav-open");
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var dialog = document.getElementById("enquiry");
+  document.querySelectorAll("[data-open-form]").forEach(function (btn) {
+    btn.addEventListener("click", function () { dialog.showModal(); });
+  });
+  document.querySelector("[data-close-form]").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+
+  var deliveryWrap = document.getElementById("delivery-date");
+  var delivery = document.getElementById("delivery");
+  function syncDeadline() {
+    var yes = document.querySelector('input[name="deadline"]:checked');
+    var show = yes && yes.value === "Yes";
+    deliveryWrap.hidden = !show;
+    delivery.required = !!show;
+    if (!show) delivery.value = "";
+  }
+  document.querySelectorAll('input[name="deadline"]').forEach(function (input) {
+    input.addEventListener("change", syncDeadline);
+  });
+
+  function line(label, value) {
+    if (!value || !String(value).trim()) return "";
+    return label + ": " + String(value).trim() + "\n";
+  }
+
+  document.getElementById("enquiry-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var form = this;
+    syncDeadline();
+    if (!form.reportValidity()) return;
+    var data = new FormData(form);
+    var services = [];
+    form.querySelectorAll('input[name="service"]:checked').forEach(function (box) {
+      services.push(box.value);
+    });
+    var dims = [data.get("length"), data.get("width"), data.get("height")].map(function (v) {
+      return (v || "").trim();
+    });
+    var dimText = dims.some(Boolean) ? dims.map(function (v) { return v || "—"; }).join(" × ") + " cm" : "";
+    var body = "LOGISTICS SERVICE ENQUIRY\n\n";
+    body += "01 CONTACT DETAILS\n";
+    body += line("Company name", data.get("company"));
+    body += line("Contact person", data.get("person"));
+    body += line("Email address", data.get("email"));
+    body += line("Telephone", data.get("phone"));
+    body += "\n02 SERVICE REQUIRED\n";
+    body += services.length ? services.join(", ") + "\n" : "Not specified\n";
+    body += "\n03 CARGO INFORMATION\n";
+    body += line("Commodity / Description", data.get("commodity"));
+    body += line("Number of packages", data.get("packages"));
+    body += line("Weight per package (kg)", data.get("weight"));
+    body += line("Dimensions per package", dimText);
+    body += line("Estimated shipping date", data.get("ship-date"));
+    body += line("Origin / Port of loading", data.get("origin"));
+    body += line("Destination / Port of discharge", data.get("destination"));
+    body += "\n04 TRANSPORT REQUIREMENTS\n";
+    body += line("Temperature-controlled transport", data.get("temperature"));
+    body += line("Dangerous goods", data.get("dangerous"));
+    body += line("Strict delivery deadline", data.get("deadline"));
+    if (data.get("deadline") === "Yes") body += line("Required delivery date", data.get("delivery"));
+    body += "\n05 ADDITIONAL INFORMATION\n";
+    body += (data.get("notes") || "").trim() || "—";
+    body += "\n";
+    var note = document.getElementById("send-note");
+    var button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    note.textContent = "Sending the enquiry…";
+    note.classList.remove("sent", "failed");
+    fetch("https://formsubmit.co/ajax/sales.eu@aster-cargo.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: "Logistics Service Enquiry — " + data.get("company"),
+        _template: "box",
+        _captcha: "false",
+        _replyto: data.get("email"),
+        message: body
+      })
+    }).then(function (response) {
+      return response.json().then(function (payload) {
+        return { ok: response.ok, payload: payload };
+      });
+    }).then(function (result) {
+      if (result.ok && String(result.payload && result.payload.success).toLowerCase() !== "false") {
+        form.reset();
+        syncDeadline();
+        note.textContent = "Your enquiry has been sent to sales.eu@aster-cargo.com.";
+        note.classList.add("sent");
+      } else {
+        note.textContent = "The enquiry could not be sent. Please email sales.eu@aster-cargo.com directly.";
+        note.classList.add("failed");
+      }
+    }).catch(function () {
+      note.textContent = "The enquiry could not be sent. Please email sales.eu@aster-cargo.com directly.";
+      note.classList.add("failed");
+    }).then(function () {
+      button.disabled = false;
+    });
+  });
+
+  /* sticky header state, scroll progress, hero parallax */
+  var mast = document.querySelector(".mast");
+  var progress = document.querySelector(".scroll-progress");
+  var heroMedia = document.querySelector(".hero-media");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY;
+    mast.classList.toggle("scrolled", y > 8);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+    if (heroMedia && !reducedMotion.matches && y < window.innerHeight * 1.5) {
+      heroMedia.style.transform = "translateY(" + (y * 0.45) + "px)";
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  /* scroll reveals */
+  var revealObserver = ("IntersectionObserver" in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 })
+    : null;
+
+  function observeReveals() {
+    var els = document.querySelectorAll("[data-reveal]:not(.in)");
+    if (!revealObserver) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    els.forEach(function (el) { revealObserver.observe(el); });
+  }
+  observeReveals();
+
+  /* ambient star fields in dark hero & page heads */
+  if (!reducedMotion.matches) {
+    var starHosts = [document.querySelector(".hero")].concat(
+      Array.prototype.slice.call(document.querySelectorAll(".page-head"))
+    );
+    starHosts.forEach(function (host, hostIndex) {
+      if (!host) return;
+      var field = document.createElement("div");
+      field.className = "tw-stars";
+      field.setAttribute("aria-hidden", "true");
+      var count = hostIndex === 0 ? 16 : 8;
+      for (var i = 0; i < count; i++) {
+        var star = document.createElement("span");
+        star.className = "tw-star";
+        star.style.left = (4 + Math.random() * 92) + "%";
+        star.style.top = (6 + Math.random() * 88) + "%";
+        star.style.setProperty("--tw-dur", (2.8 + Math.random() * 3.6).toFixed(2) + "s");
+        star.style.setProperty("--tw-delay", (-Math.random() * 6).toFixed(2) + "s");
+        var size = Math.random() < 0.25 ? 4 : (Math.random() < 0.5 ? 2 : 3);
+        star.style.width = star.style.height = size + "px";
+        field.appendChild(star);
+      }
+      if (hostIndex === 0) {
+        var meteor = document.createElement("span");
+        meteor.className = "shooting-star";
+        field.appendChild(meteor);
+      }
+      host.appendChild(field);
+    });
+  }
+  /* looping video backgrounds for why band & page heads */
+  var bandHosts = [document.querySelector(".why")].concat(
+    Array.prototype.slice.call(document.querySelectorAll(".page-head"))
+  );
+  bandHosts.forEach(function (host) {
+    if (!host) return;
+    var video = document.createElement("video");
+    video.className = "bg-band-video";
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.preload = "metadata";
+    video.poster = "assets/pagehead-ship.jpg";
+    video.setAttribute("aria-hidden", "true");
+    var src = document.createElement("source");
+    src.src = "assets/pagehead-ship.mp4";
+    src.type = "video/mp4";
+    video.appendChild(src);
+    host.insertBefore(video, host.firstChild);
+  });
+
+  /* video playback: respect reduced motion, pause offscreen */
+  var allVideos = Array.prototype.slice.call(document.querySelectorAll("video"));
+  if (reducedMotion.matches) {
+    allVideos.forEach(function (v) {
+      v.autoplay = false;
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  } else if ("IntersectionObserver" in window) {
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.05 });
+    allVideos.forEach(function (v) { videoObserver.observe(v); });
+  }
+})();
+</script>
+</body>
+</html>
